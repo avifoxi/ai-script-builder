@@ -2,6 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import Placeholder from "@tiptap/extension-placeholder";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
+import { useState } from "react";
 
 const SAMPLE_SCRIPT = `# Simple Color Preference Script
 
@@ -13,6 +14,8 @@ const SAMPLE_SCRIPT = `# Simple Color Preference Script
 `;
 
 export function Editor() {
+  const [markdownOutput, setMarkdownOutput] = useState(SAMPLE_SCRIPT);
+
   const editor = useEditor({
     extensions: [
       StarterKit,
@@ -21,13 +24,33 @@ export function Editor() {
       }),
     ],
     content: SAMPLE_SCRIPT,
+    onUpdate: ({ editor }) => {
+      // Get the HTML content from the editor
+      const html = editor.getHTML();
+      setMarkdownOutput(html);
+    },
   });
 
   return (
-    <Card className="rounded-lg shadow-lg">
-      <CardContent className="p-6">
-        <EditorContent editor={editor} />
-      </CardContent>
-    </Card>
+    <div className="space-y-4">
+      <Card className="rounded-lg shadow-lg">
+        <CardContent className="p-6">
+          <EditorContent editor={editor} />
+        </CardContent>
+      </Card>
+      
+      {/* Work-in-progress markdown output */}
+      <Card className="rounded-lg shadow-lg border-dashed border-2 border-gray-300">
+        <CardContent className="p-6">
+          <h3 className="text-lg font-semibold mb-3 text-gray-700">Work-in-Progress Markdown Output</h3>
+          <textarea
+            value={markdownOutput}
+            readOnly
+            className="w-full h-48 p-3 border border-gray-300 rounded-md bg-gray-50 font-mono text-sm resize-none"
+            placeholder="Markdown output will appear here as you edit..."
+          />
+        </CardContent>
+      </Card>
+    </div>
   );
 }

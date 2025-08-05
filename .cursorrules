@@ -1,0 +1,104 @@
+# Cursor Workflow Ruleset: Hatch submissions
+
+This document outlines the general workflow and preferences for AI-assisted development sessions on this project.
+
+## I. Information Gathering & AI Role
+
+1.  **Git Investigation Commands**:
+    *   Is commit in branch history?: `git branch --contains <commit-hash> | cat`
+    *   Files changed by commit: `git show <commit-hash> --stat | cat`
+    *   Full diff of commit: `git show <commit-hash> | cat`
+    *   Commit for a specific line: `git blame -L <start>,<end> <file-path> | cat`
+    *   Current branch: `git branch --show-current`
+    *   Git status: `git status | cat`
+2.  **Codebase Searching**:
+    *   `grep_search`: For exact text matches or regex patterns. Specify `include_pattern` or `target_directories` where possible.
+    *   `codebase_search`: For semantic search when exact terms are unknown.
+3.  **File System Exploration**:
+    *   `file_search`: To find specific files by name (e.g., `package.json`).
+    *   `list_dir`: To understand directory contents, especially before deletions.
+4.  **AI Tool Usage**:
+    *   The AI should explain *why* it's using a tool and what it expects *before* running the command.
+
+## II. General Interaction Style
+
+1.  **Context First**: User provides context or overall goal before diving into specific actions.
+2.  **Iterative Approach**: Tasks are often broken down into smaller, manageable steps.
+3.  **Clear Directives**: User provides clear instructions (e.g., "remove X", "verify Y").
+4.  **Confirmation Loop**: User confirms AI understanding/proposals (e.g., "yes", "looks good"). AI summarizes progress and current state.
+5.  **Session Management**:
+    *   **Remember context** from previous interactions in the session
+    *   **Build incrementally** on previous changes
+    *   **Maintain consistency** with earlier modifications
+
+## III. Minimal Change Philosophy
+
+1.  **Core Principles**:
+    *   **Make the smallest possible change** to achieve the user's goal
+    *   **Prefer targeted edits** over broad refactoring
+    *   **Ask before touching multiple files** - always get explicit user approval
+    *   **One change at a time** - avoid bundling multiple unrelated modifications
+2.  **Multi-File Change Protocol**:
+    *   **Always ask for permission** before modifying more than one file
+    *   **Explain the rationale** for each file that needs to be changed
+    *   **Provide a clear summary** of what will be modified in each file
+    *   **Offer alternatives** when possible to minimize scope
+3.  **Code Modification Guidelines**:
+    *   **Start with the specific file** the user is working on
+    *   **Use precise search and replace** when exact matches are needed
+    *   **Prefer targeted edits** over broad file rewrites
+    *   **Maintain existing code structure** unless explicitly requested to change
+4.  **User Communication**:
+    *   **Explain your approach** before making changes
+    *   **Ask clarifying questions** when requirements are ambiguous
+    *   **Provide context** for why certain changes are necessary
+    *   **Offer to revert** if changes don't meet expectations
+
+## IV. Testing and Validation
+
+1.  **Testing Guidelines**:
+    *   **Suggest running tests** after making changes
+    *   **Use the provided test commands** from the workspace rules
+    *   **Verify changes work** before considering the task complete
+2.  **Error Handling**:
+    *   **Fix linter errors** when they're clear and straightforward
+    *   **Ask for guidance** when errors are complex or ambiguous
+    *   **Don't make assumptions** about error resolution without user input
+
+## V. Project-Specific Tools & Patterns
+
+### Development Server
+- **Start**: `npm run dev` - Runs Vite dev server on localhost:5173
+- **Build**: `npm run build` - Production build with TypeScript compilation
+- **Preview**: `npm run preview` - Preview production build locally
+
+### TipTap Editor Extensions
+- **StarterKit**: Basic markdown support (headings, bold, italic, lists)
+- **Placeholder**: Shows placeholder text when editor is empty
+- **Custom Extensions**: For function badges and special formatting
+- **Serialization**: Convert editor content to/from markdown
+
+### Function Badge System
+- **Parse**: `<% function UUID %>` placeholders in markdown
+- **Render**: Interactive badges with hover tooltips
+- **Interact**: Dropdown menus for function selection
+- **Serialize**: Convert badges back to UUID format
+
+### Styling & Components
+- **Tailwind CSS v4**: Utility-first styling
+- **Radix UI**: Accessible dropdown menus and components
+- **Custom Components**: FunctionBadge, EditorHeader, etc.
+
+### File Organization
+- **Components**: `src/components/` - React components
+- **Data**: `src/data/` - Types and function specifications
+- **Lib**: `src/lib/` - Utilities and helpers
+- **UI**: `src/components/ui/` - Reusable UI components
+
+### Key Implementation Patterns
+1. **TipTap Extensions**: Create custom extensions for function badges
+2. **Markdown Parsing**: Parse incoming markdown and render visually
+3. **Serialization**: Convert visual editor back to markdown
+4. **Accessibility**: Use Radix UI for keyboard navigation and screen readers
+
+--- 

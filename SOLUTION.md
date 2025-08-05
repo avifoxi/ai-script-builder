@@ -1,0 +1,156 @@
+# AI Script Builder - Solution Document
+
+## Project Overview
+
+This is a visual markdown editor designed for non-technical users to create prompts that LLMs can understand. The challenge bridges the gap between user-friendly visual editing and markdown output that LLMs can parse.
+
+## Tech Stack Analysis
+
+### Current Setup
+- **Vite** - Fast build tool and dev server
+- **React 19** - Latest React with modern features
+- **TypeScript** - Type safety throughout
+- **Tailwind CSS v4** - Rapid styling
+- **TipTap** - Rich text editor framework (perfect for our use case!)
+- **Radix UI** - Accessible, headless UI components
+
+### Why This Stack?
+- **TipTap** is specifically designed for rich text editing and can handle markdown parsing/rendering
+- **Tailwind** provides rapid styling for the visual editor
+- **Radix UI** gives us accessible, customizable components for dropdowns and interactions
+- **Vite** provides fast development with hot reloading
+
+## Requirements Analysis
+
+### ✅ COMPLETED
+- [x] Basic TipTap editor setup with sample content
+- [x] Project structure and dependencies installed
+- [x] Development server running
+
+### dev feedback
+- [ ] create "work-in-progress" text area below editor, to view the markdown output as it changes in real time
+- [ ] create an on change listener in the editor. As the content in the editor changes, output the markdown to the "work in progress" area so i have realtime feedback 
+
+
+### 🔄 IN PROGRESS
+- [ ] Markdown parsing and rendering
+- [ ] Function badge system
+- [ ] Serialization back to markdown
+
+### 📋 TODO - Core Requirements
+
+#### 1. Markdown Support
+- [ ] **Headings** - H1, H2, H3, etc.
+- [ ] **Text formatting** - Bold, italic, underline
+- [ ] **Lists** - Ordered and unordered
+- [ ] **Horizontal rules**
+- [ ] **Inline code** and **code blocks**
+- [ ] **Parse incoming markdown** and render properly
+- [ ] **Serialize back to markdown** preserving all formatting
+
+#### 2. Function Badge System
+- [ ] **Parse function placeholders** - `<% function UUID %>`
+- [ ] **Replace with interactive badges** that show function descriptions
+- [ ] **Hover tooltips** - Display function descriptions on hover
+- [ ] **Clickable dropdowns** - Allow function selection/replacement
+- [ ] **Deletion with confirmation** - Remove function badges safely
+- [ ] **Proper serialization** - Convert badges back to `<% function UUID %>` format
+
+#### 3. Editor Features
+- [ ] **Visual editing** - No markdown knowledge required
+- [ ] **Rich interactions** - Badges, widgets, formatting
+- [ ] **Real-time preview** - See how the prompt will look
+- [ ] **Error handling** - Graceful handling of invalid markdown
+
+### 🎯 STRETCH GOALS
+- [ ] **Slash commands** - Typing `/` opens function menu
+- [ ] **Keyboard accessibility** - Full keyboard navigation
+- [ ] **Function search** - Search through available functions
+- [ ] **Undo/Redo** - Proper history management
+
+## Data Models
+
+### Current Data Structure
+```typescript
+// Available function types
+export const availableFunctions = {
+  end: "Functions.EndConversation",
+  transfer: "Functions.TransferCall", 
+  knowledge: "Functions.Knowledge",
+  calendar: "Functions.Calendar",
+};
+
+// Function specifications
+export interface FunctionSpec {
+  id: string;                    // Unique UUID
+  description: string;           // Human-readable description
+  function_internal_id: string;  // Internal function identifier
+}
+```
+
+### Sample Content
+```markdown
+# Simple Color Preference Script
+
+## You are assisting a client.
+
+1. Ask: **What is your favorite color?**
+2. As soon as the user responds, <% function xyz98765-wxyz-4321-lmno-pqrstuvwxyza %>
+3. If the response is **red**, <% function abc12345-def6-7890-ghij-klmnopqrstuv %>
+```
+
+## Implementation Plan
+
+### Phase 1: Core Markdown Support
+1. Extend TipTap with additional markdown extensions
+2. Test parsing and rendering of sample content
+3. Ensure proper serialization back to markdown
+
+### Phase 2: Function Badge System
+1. Create custom TipTap extension for function placeholders
+2. Build FunctionBadge component with hover and dropdown
+3. Implement function selection and deletion
+4. Test serialization of badges back to UUID format
+
+### Phase 3: Editor Polish
+1. Add visual styling and interactions
+2. Implement error handling
+3. Add keyboard shortcuts
+4. Test with various markdown inputs
+
+### Phase 4: Stretch Features
+1. Implement slash commands
+2. Add function search
+3. Enhance accessibility
+4. Performance optimization
+
+## Current State
+
+- ✅ Basic TipTap editor is working
+- ✅ Sample content is loaded
+- ✅ Development server is running on localhost:5173
+- 🔄 Ready to implement markdown extensions and function badges
+
+## Next Steps
+
+1. **Extend TipTap with markdown extensions** (underline, text-align, etc.)
+2. **Create custom extension for function placeholders**
+3. **Build FunctionBadge component**
+4. **Test parsing and serialization**
+
+---
+
+## Notes
+
+- The current editor shows raw markdown - we need to render it visually
+- Function placeholders appear as text - need to convert to interactive badges
+- Need to preserve all markdown formatting when serializing back
+- TipTap's extension system will be key for custom function badge behavior
+
+## Running the Project
+
+```bash
+npm install    # Install dependencies
+npm run dev    # Start development server
+# Open http://localhost:5173
+``` 
