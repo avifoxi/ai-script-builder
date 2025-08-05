@@ -189,3 +189,21 @@ li.ProseMirror-selectednode:after {
 .ProseMirror u {
   @apply underline;
 }
+
+/* List Styles */
+.ProseMirror ul {
+  @apply list-disc list-outside mb-3 ml-6;
+}
+
+.ProseMirror ol {
+  @apply list-decimal list-outside mb-3 ml-6;
+}
+
+.ProseMirror li {
+  @apply mb-1;
+}
+
+.ProseMirror li > ul,
+.ProseMirror li > ol {
+  @apply mt-2 mb-2;
+}

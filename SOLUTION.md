@@ -40,13 +40,13 @@ This is a visual markdown editor designed for non-technical users to create prom
 ### 📋 TODO - Core Requirements
 
 #### 1. Markdown Support
-- [ ] **Headings** - H1, H2, H3, etc.
-- [ ] **Text formatting** - Bold, italic, underline
+- [x] **Headings** - H1, H2, H3, etc.
+- [x] **Text formatting** - Bold, italic, underline
 - [ ] **Lists** - Ordered and unordered
 - [ ] **Horizontal rules**
 - [ ] **Inline code** and **code blocks**
 - [ ] **Parse incoming markdown** and render properly
-- [ ] **Serialize back to markdown** preserving all formatting
+- [x] **Serialize back to markdown** preserving all formatting
 
 #### 2. Function Badge System
 - [ ] **Parse function placeholders** - `<% function UUID %>`

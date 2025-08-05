@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Editor } from "@tiptap/react";
-import { Bold, Italic, Underline, Heading1, Heading2, Heading3, ChevronDown } from "lucide-react";
+import { Bold, Italic, Underline, Heading1, Heading2, Heading3, ChevronDown, List, ListOrdered } from "lucide-react";
 import { useEffect, useState } from "react";
 
 interface MenuBarProps {
@@ -12,6 +12,8 @@ export function MenuBar({ editor }: MenuBarProps) {
   const [isBold, setIsBold] = useState(false);
   const [isItalic, setIsItalic] = useState(false);
   const [isUnderline, setIsUnderline] = useState(false);
+  const [isBulletList, setIsBulletList] = useState(false);
+  const [isOrderedList, setIsOrderedList] = useState(false);
 
   useEffect(() => {
     if (!editor) return;
@@ -20,6 +22,8 @@ export function MenuBar({ editor }: MenuBarProps) {
       setIsBold(editor.isActive('bold'));
       setIsItalic(editor.isActive('italic'));
       setIsUnderline(editor.isActive('underline'));
+      setIsBulletList(editor.isActive('bulletList'));
+      setIsOrderedList(editor.isActive('orderedList'));
     };
 
     // Update on editor changes
@@ -104,6 +108,27 @@ export function MenuBar({ editor }: MenuBarProps) {
           disabled={!editor.can().chain().focus().toggleUnderline().run()}
         >
           <Underline className="h-4 w-4" />
+        </Button>
+      </div>
+
+      {/* List Formatting Buttons */}
+      <div className="flex items-center gap-1">
+        <Button
+          variant={isBulletList ? 'default' : 'outline'}
+          size="sm"
+          onClick={() => editor.chain().focus().toggleBulletList().run()}
+          disabled={!editor.can().chain().focus().toggleBulletList().run()}
+        >
+          <List className="h-4 w-4" />
+        </Button>
+        
+        <Button
+          variant={isOrderedList ? 'default' : 'outline'}
+          size="sm"
+          onClick={() => editor.chain().focus().toggleOrderedList().run()}
+          disabled={!editor.can().chain().focus().toggleOrderedList().run()}
+        >
+          <ListOrdered className="h-4 w-4" />
         </Button>
       </div>
     </div>
