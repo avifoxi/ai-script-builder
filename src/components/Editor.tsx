@@ -3,6 +3,7 @@ import Placeholder from "@tiptap/extension-placeholder";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { useState } from "react";
+import { AgentMarkdown } from "agentmarkdown";
 
 const SAMPLE_SCRIPT = `# Simple Color Preference Script
 
@@ -27,7 +28,16 @@ export function Editor() {
     onUpdate: ({ editor }) => {
       // Get the HTML content from the editor
       const html = editor.getHTML();
-      setMarkdownOutput(html);
+      
+      // Convert HTML to markdown using agentmarkdown
+      AgentMarkdown.render({ html })
+        .then((result) => {
+          setMarkdownOutput(result.markdown);
+        })
+        .catch((error) => {
+          console.error('Error converting HTML to markdown:', error);
+          setMarkdownOutput(html); // Fallback to HTML if conversion fails
+        });
     },
   });
 

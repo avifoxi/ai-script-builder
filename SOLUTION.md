@@ -27,9 +27,9 @@ This is a visual markdown editor designed for non-technical users to create prom
 - [x] Project structure and dependencies installed
 - [x] Development server running
 
-### dev feedback
-- [ ] create "work-in-progress" text area below editor, to view the markdown output as it changes in real time
-- [ ] create an on change listener in the editor. As the content in the editor changes, output the markdown to the "work in progress" area so i have realtime feedback 
+### ✅ DEV FEEDBACK - COMPLETED
+- [x] create "work-in-progress" text area below editor, to view the markdown output as it changes in real time
+- [x] create an on change listener in the editor. As the content in the editor changes, output the markdown to the "work in progress" area so i have realtime feedback 
 
 
 ### 🔄 IN PROGRESS
