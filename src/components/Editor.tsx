@@ -5,6 +5,7 @@ import StarterKit from "@tiptap/starter-kit";
 import Underline from "@tiptap/extension-underline";
 import { useState } from "react";
 import TurndownService from "turndown";
+import showdown from "showdown";
 import { MenuBar } from "./MenuBar";
 
 const SAMPLE_SCRIPT = `# Simple Color Preference Script
@@ -24,6 +25,12 @@ export function Editor() {
     headingStyle: 'atx' // Use # style headings instead of underline style
   });
 
+  // Initialize Showdown for markdown-to-HTML conversion
+  const showdownConverter = new showdown.Converter();
+
+  // Convert markdown to HTML for initial content
+  const initialHtml = showdownConverter.makeHtml(SAMPLE_SCRIPT);
+
   const editor = useEditor({
     extensions: [
       StarterKit,
@@ -32,7 +39,7 @@ export function Editor() {
         placeholder: "Start writing your script...",
       }),
     ],
-    content: SAMPLE_SCRIPT,
+    content: initialHtml,
     onUpdate: ({ editor }) => {
       // Get the HTML content from the editor
       const html = editor.getHTML();
