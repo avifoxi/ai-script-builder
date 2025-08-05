@@ -28,4 +28,15 @@ export const functionSpecs: FunctionSpec[] = [
     description: "Transfers the call to a human representative",
     function_internal_id: "Functions.TransferCall",
   },
+  // manually adding similar entries for the other functions
+  {
+    id: "def67890-ghi9-0123-jklm-nopqrstuvwxyz",
+    description: "Accesses knowledge base for information retrieval",
+    function_internal_id: "Functions.Knowledge",
+  },
+  {
+    id: "ghi90123-jkl0-3456-mnop-qrstuvwxyzabc",
+    description: "Schedules or checks calendar appointments",
+    function_internal_id: "Functions.Calendar",
+  },
 ];

@@ -3,6 +3,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Editor } from "@tiptap/react";
 import { Bold, Italic, Underline, Heading1, Heading2, Heading3, ChevronDown, List, ListOrdered, Minus, Code } from "lucide-react";
 import { useEffect, useState } from "react";
+import { functionSpecs } from "@/data";
 
 interface MenuBarProps {
   editor: Editor | null;
@@ -153,6 +154,22 @@ export function MenuBar({ editor }: MenuBarProps) {
         >
           <Minus className="h-4 w-4" />
         </Button>
+      </div>
+
+      {/* Function Buttons */}
+      <div className="flex items-center gap-1">
+        {functionSpecs.map((spec) => (
+          <Button
+            key={spec.id}
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              editor.chain().focus().insertContent(`<% function ${spec.id} %>`).run();
+            }}
+          >
+            {spec.function_internal_id.replace('Functions.', '')}
+          </Button>
+        ))}
       </div>
     </div>
   );
