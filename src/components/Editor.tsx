@@ -2,8 +2,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import Placeholder from "@tiptap/extension-placeholder";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
+import Underline from "@tiptap/extension-underline";
 import { useState } from "react";
-import { AgentMarkdown } from "agentmarkdown";
+import TurndownService from "turndown";
+import { MenuBar } from "./MenuBar";
 
 const SAMPLE_SCRIPT = `# Simple Color Preference Script
 
@@ -16,10 +18,16 @@ const SAMPLE_SCRIPT = `# Simple Color Preference Script
 
 export function Editor() {
   const [markdownOutput, setMarkdownOutput] = useState(SAMPLE_SCRIPT);
+  
+  // Initialize Turndown service with hash-style headings
+  const turndownService = new TurndownService({
+    headingStyle: 'atx' // Use # style headings instead of underline style
+  });
 
   const editor = useEditor({
     extensions: [
       StarterKit,
+      Underline,
       Placeholder.configure({
         placeholder: "Start writing your script...",
       }),
@@ -29,21 +37,23 @@ export function Editor() {
       // Get the HTML content from the editor
       const html = editor.getHTML();
       
-      // Convert HTML to markdown using agentmarkdown
-      AgentMarkdown.render({ html })
-        .then((result) => {
-          setMarkdownOutput(result.markdown);
-        })
-        .catch((error) => {
-          console.error('Error converting HTML to markdown:', error);
-          setMarkdownOutput(html); // Fallback to HTML if conversion fails
-        });
+      // Convert HTML to markdown using Turndown
+      try {
+        const markdown = turndownService.turndown(html);
+        console.log('HTML:', html);
+        console.log('Markdown:', markdown);
+        setMarkdownOutput(markdown);
+      } catch (error) {
+        console.error('Error converting HTML to markdown:', error);
+        setMarkdownOutput(html); // Fallback to HTML if conversion fails
+      }
     },
   });
 
   return (
     <div className="space-y-4">
       <Card className="rounded-lg shadow-lg">
+        <MenuBar editor={editor} />
         <CardContent className="p-6">
           <EditorContent editor={editor} />
         </CardContent>
