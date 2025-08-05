@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Editor } from "@tiptap/react";
-import { Bold, Italic, Underline, Heading1, Heading2, Heading3, ChevronDown, List, ListOrdered } from "lucide-react";
+import { Bold, Italic, Underline, Heading1, Heading2, Heading3, ChevronDown, List, ListOrdered, Minus, Code } from "lucide-react";
 import { useEffect, useState } from "react";
 
 interface MenuBarProps {
@@ -14,6 +14,7 @@ export function MenuBar({ editor }: MenuBarProps) {
   const [isUnderline, setIsUnderline] = useState(false);
   const [isBulletList, setIsBulletList] = useState(false);
   const [isOrderedList, setIsOrderedList] = useState(false);
+  const [isCode, setIsCode] = useState(false);
 
   useEffect(() => {
     if (!editor) return;
@@ -24,6 +25,7 @@ export function MenuBar({ editor }: MenuBarProps) {
       setIsUnderline(editor.isActive('underline'));
       setIsBulletList(editor.isActive('bulletList'));
       setIsOrderedList(editor.isActive('orderedList'));
+      setIsCode(editor.isActive('code'));
     };
 
     // Update on editor changes
@@ -109,6 +111,15 @@ export function MenuBar({ editor }: MenuBarProps) {
         >
           <Underline className="h-4 w-4" />
         </Button>
+        
+        <Button
+          variant={isCode ? 'default' : 'outline'}
+          size="sm"
+          onClick={() => editor.chain().focus().toggleCode().run()}
+          disabled={!editor.can().chain().focus().toggleCode().run()}
+        >
+          <Code className="h-4 w-4" />
+        </Button>
       </div>
 
       {/* List Formatting Buttons */}
@@ -129,6 +140,18 @@ export function MenuBar({ editor }: MenuBarProps) {
           disabled={!editor.can().chain().focus().toggleOrderedList().run()}
         >
           <ListOrdered className="h-4 w-4" />
+        </Button>
+      </div>
+
+      {/* Horizontal Rule Button */}
+      <div className="flex items-center gap-1">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => editor.chain().focus().setHorizontalRule().run()}
+          disabled={!editor.can().chain().focus().setHorizontalRule().run()}
+        >
+          <Minus className="h-4 w-4" />
         </Button>
       </div>
     </div>

@@ -207,3 +207,13 @@ li.ProseMirror-selectednode:after {
 .ProseMirror li > ol {
   @apply mt-2 mb-2;
 }
+
+/* Horizontal Rule Styles */
+.ProseMirror hr {
+  @apply border-t border-gray-300 my-6;
+}
+
+/* Inline Code Styles */
+.ProseMirror code {
+  @apply bg-gray-100 text-gray-800 px-1 py-0.5 rounded text-sm font-mono;
+}

@@ -42,9 +42,9 @@ This is a visual markdown editor designed for non-technical users to create prom
 #### 1. Markdown Support
 - [x] **Headings** - H1, H2, H3, etc.
 - [x] **Text formatting** - Bold, italic, underline
-- [ ] **Lists** - Ordered and unordered
-- [ ] **Horizontal rules**
-- [ ] **Inline code** and **code blocks**
+- [x] **Lists** - Ordered and unordered
+- [x] **Horizontal rules**
+- [x] **Inline code** and **code blocks**
 - [ ] **Parse incoming markdown** and render properly
 - [x] **Serialize back to markdown** preserving all formatting
 
