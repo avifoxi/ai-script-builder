@@ -42,8 +42,19 @@ export function Editor() {
   // Initialize Showdown for markdown-to-HTML conversion
   const showdownConverter = new showdown.Converter();
 
-  // Convert markdown to HTML for initial content
-  const initialHtml = showdownConverter.makeHtml(SAMPLE_SCRIPT);
+  // Transform markdown content to process function placeholders before HTML conversion
+  const transformMarkdownContent = (markdown: string): string => {
+    const functionPlaceholderRegex = /<% function\s+(.+?)\s*%>/g;
+    return markdown.replace(functionPlaceholderRegex, (match, id) => {
+      // Replace with a special HTML structure that TipTap can parse
+      return `<span data-function-id="${id.trim()}">Function Badge</span>`;
+    });
+  };
+
+  // Convert transformed markdown to HTML for initial content
+  const transformedMarkdown = transformMarkdownContent(SAMPLE_SCRIPT);
+  const initialHtml = showdownConverter.makeHtml(transformedMarkdown);
+  console.log('Initial HTML content:', initialHtml);
 
   const editor = useEditor({
     extensions: [

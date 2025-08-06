@@ -31,8 +31,19 @@ export const FunctionPlaceholder = Node.create({
   addNodeView() {
     return ReactNodeViewRenderer(FunctionBadge)
   },
+
+  // Transform content during editor initialization
+  onCreate() {
+    // This will be called when the extension is created
+    // We can use this to process initial content
+    return () => {
+      // The actual processing will be done in the Editor component
+      // but this ensures the extension is ready
+    }
+  },
   
   addInputRules() {
+    console.log('FunctionPlaceholder: Setting up input rules');
     return [
       new InputRule({
         find: /<% function\s+(.+?)\s*%>/g,
@@ -52,6 +63,7 @@ export const FunctionPlaceholder = Node.create({
   },
   
   addPasteRules() {
+    console.log('FunctionPlaceholder: Setting up paste rules');
     return [
       new PasteRule({
         find: /<% function\s+(.+?)\s*%>/g,
