@@ -1,6 +1,6 @@
 import { Node, InputRule, PasteRule } from '@tiptap/core'
 import { ReactNodeViewRenderer } from '@tiptap/react'
-import { FunctionBadge } from '@/components/FunctionBadge'
+import { FunctionBadge } from './FunctionBadge'
 
 export const FunctionNode = Node.create({
   name: 'functionNode',

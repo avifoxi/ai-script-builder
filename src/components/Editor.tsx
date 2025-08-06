@@ -5,7 +5,7 @@ import StarterKit from "@tiptap/starter-kit";
 import Underline from "@tiptap/extension-underline";
 import { useState, useEffect } from "react";
 import { MenuBar } from "./MenuBar";
-import { FunctionNode } from "@/lib/FunctionNode";
+import { FunctionNode } from "@/components/tiptap-customization/FunctionNode";
 import { PromptService } from "@/lib/PromptService";
 
 export function Editor() {
