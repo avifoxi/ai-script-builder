@@ -7,6 +7,7 @@ import { useState } from "react";
 import TurndownService from "turndown";
 import showdown from "showdown";
 import { MenuBar } from "./MenuBar";
+import { FunctionPlaceholder } from "@/lib/FunctionPlaceholder";
 
 const SAMPLE_SCRIPT = `# Simple Color Preference Script
 
@@ -25,6 +26,19 @@ export function Editor() {
     headingStyle: 'atx' // Use # style headings instead of underline style
   });
 
+  // Add custom rule for function placeholders
+  turndownService.addRule('functionPlaceholder', {
+    filter: (node) => {
+      return node.nodeType === 1 && 
+             node.tagName === 'SPAN' && 
+             (node as HTMLElement).hasAttribute('data-function-id');
+    },
+    replacement: (_, node) => {
+      const functionId = (node as HTMLElement).getAttribute('data-function-id');
+      return `<% function ${functionId} %>`;
+    }
+  });
+
   // Initialize Showdown for markdown-to-HTML conversion
   const showdownConverter = new showdown.Converter();
 
@@ -38,6 +52,7 @@ export function Editor() {
       Placeholder.configure({
         placeholder: "Start writing your script...",
       }),
+      FunctionPlaceholder,
     ],
     content: initialHtml,
     onUpdate: ({ editor }) => {
@@ -47,8 +62,6 @@ export function Editor() {
       // Convert HTML to markdown using Turndown
       try {
         const markdown = turndownService.turndown(html);
-        console.log('HTML:', html);
-        console.log('Markdown:', markdown);
         setMarkdownOutput(markdown);
       } catch (error) {
         console.error('Error converting HTML to markdown:', error);
