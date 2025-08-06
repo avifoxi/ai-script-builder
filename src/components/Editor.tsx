@@ -3,7 +3,7 @@ import Placeholder from "@tiptap/extension-placeholder";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Underline from "@tiptap/extension-underline";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import TurndownService from "turndown";
 import showdown from "showdown";
 import { MenuBar } from "./MenuBar";
@@ -20,6 +20,8 @@ const SAMPLE_SCRIPT = `# Simple Color Preference Script
 
 export function Editor() {
   const [markdownOutput, setMarkdownOutput] = useState(SAMPLE_SCRIPT);
+  const [isProcessing, setIsProcessing] = useState(true);
+  const [processingError, setProcessingError] = useState<string | null>(null);
   
   // Initialize Turndown service with hash-style headings
   const turndownService = new TurndownService({
@@ -51,10 +53,6 @@ export function Editor() {
     });
   };
 
-  // Convert transformed markdown to HTML for initial content
-  const transformedMarkdown = transformMarkdownContent(SAMPLE_SCRIPT);
-  const initialHtml = showdownConverter.makeHtml(transformedMarkdown);
-
   const editor = useEditor({
     extensions: [
       StarterKit,
@@ -64,7 +62,6 @@ export function Editor() {
       }),
       FunctionNode,
     ],
-    content: initialHtml,
     onUpdate: ({ editor }) => {
       // Get the HTML content from the editor
       const html = editor.getHTML();
@@ -80,11 +77,49 @@ export function Editor() {
     },
   });
 
+  // Process initial markdown content after editor is ready
+  useEffect(() => {
+    if (!editor) return;
+
+    try {
+      setIsProcessing(true);
+      setProcessingError(null);
+
+      // Transform and convert the sample markdown
+      const transformedMarkdown = transformMarkdownContent(SAMPLE_SCRIPT);
+      const initialHtml = showdownConverter.makeHtml(transformedMarkdown);
+
+      // Set the content in the editor
+      editor.commands.setContent(initialHtml, {
+        emitUpdate: false, // Don't trigger onUpdate during initialization
+      });
+
+      // Set initial markdown output
+      setMarkdownOutput(SAMPLE_SCRIPT);
+      
+    } catch (error) {
+      console.error('Error processing initial markdown:', error);
+      setProcessingError('Failed to process initial markdown content');
+    } finally {
+      setIsProcessing(false);
+    }
+  }, [editor]);
+
   return (
     <div className="space-y-4">
       <Card className="rounded-lg shadow-lg">
         <MenuBar editor={editor} />
         <CardContent className="p-6">
+          {isProcessing && (
+            <div className="text-gray-500 text-sm mb-2">
+              Processing markdown...
+            </div>
+          )}
+          {processingError && (
+            <div className="text-red-500 text-sm mb-2">
+              Error: {processingError}
+            </div>
+          )}
           <EditorContent editor={editor} />
         </CardContent>
       </Card>
