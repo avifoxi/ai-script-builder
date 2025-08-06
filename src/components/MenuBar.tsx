@@ -3,13 +3,14 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Editor } from "@tiptap/react";
 import { Bold, Italic, Underline, Heading1, Heading2, Heading3, ChevronDown, List, ListOrdered, Minus, Code } from "lucide-react";
 import { useEffect, useState } from "react";
-import { functionSpecs } from "@/data";
+import type { FunctionSpec } from "@/data";
 
 interface MenuBarProps {
   editor: Editor | null;
+  functionSpecs: FunctionSpec[];
 }
 
-export function MenuBar({ editor }: MenuBarProps) {
+export function MenuBar({ editor, functionSpecs }: MenuBarProps) {
   const [isBold, setIsBold] = useState(false);
   const [isItalic, setIsItalic] = useState(false);
   const [isUnderline, setIsUnderline] = useState(false);

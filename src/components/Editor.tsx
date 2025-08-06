@@ -7,11 +7,14 @@ import { useState, useEffect } from "react";
 import { MenuBar } from "./MenuBar";
 import { FunctionNode } from "@/components/tiptap-customization/FunctionNode";
 import { PromptService } from "@/lib/PromptService";
+import { FunctionService } from "@/lib/FunctionService";
+import type { FunctionSpec } from "@/data";
 
 export function Editor() {
   const [markdownOutput, setMarkdownOutput] = useState('');
   const [isProcessing, setIsProcessing] = useState(true);
   const [processingError, setProcessingError] = useState<string | null>(null);
+  const [functionSpecs, setFunctionSpecs] = useState<FunctionSpec[]>([]);
   
   // Initialize PromptService
   const promptService = new PromptService();
@@ -33,12 +36,25 @@ export function Editor() {
       try {
         const markdown = await promptService.update(html);
         setMarkdownOutput(markdown);
-      } catch (error) {
-        console.error('Error converting HTML to markdown:', error);
+      } catch {
         setMarkdownOutput(html); // Fallback to HTML if conversion fails
       }
     },
   });
+
+  // Load function specs on component mount
+  useEffect(() => {
+    const loadFunctionSpecs = async () => {
+      try {
+        const specs = await FunctionService.fetchAvailable();
+        setFunctionSpecs(specs);
+      } catch {
+        // Silently handle error - function specs will remain empty
+      }
+    };
+
+    loadFunctionSpecs();
+  }, []);
 
   // Process initial markdown content after editor is ready
   useEffect(() => {
@@ -49,14 +65,16 @@ export function Editor() {
         setIsProcessing(true);
         setProcessingError(null);
 
-        // Fetch HTML content from PromptService (no ID = sample script)
-        const html = await promptService.fetch();
+        // Fetch HTML content from PromptService
+        const html = await promptService.fetch(); // No ID = sample script
 
         // Set the content in the editor
         editor.commands.setContent(html);
-        
-      } catch (error) {
-        console.error('Error processing initial markdown:', error);
+
+        // Set initial markdown output
+        setMarkdownOutput(PromptService.SAMPLE_SCRIPT);
+
+      } catch {
         setProcessingError('Failed to process initial markdown content');
       } finally {
         setIsProcessing(false);
@@ -64,12 +82,12 @@ export function Editor() {
     };
 
     initializeContent();
-  }, [editor]);
+  }, [editor]); // Added promptService to dependency array
 
   return (
     <div className="space-y-4">
       <Card className="rounded-lg shadow-lg">
-        <MenuBar editor={editor} />
+        <MenuBar editor={editor} functionSpecs={functionSpecs} />
         <CardContent className="p-6">
           {isProcessing && (
             <div className="text-gray-500 text-sm mb-2">

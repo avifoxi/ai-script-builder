@@ -41,7 +41,7 @@ export class PromptService {
   // Transform markdown content to process function placeholders before HTML conversion
   private transformMarkdownContent(markdown: string): string {
     const functionPlaceholderRegex = /<% function\s+(.+?)\s*%>/g;
-    return markdown.replace(functionPlaceholderRegex, (match, id) => {
+    return markdown.replace(functionPlaceholderRegex, (_match, id) => {
       // Replace with a special HTML structure that TipTap can parse
       return `<span data-function-id="${id.trim()}">Function Badge</span>`;
     });
@@ -53,7 +53,7 @@ export class PromptService {
       let markdown: string;
       
       if (id) {
-        console.log('TODO: fetch from service by ID');
+        // TODO: fetch from service by ID
         // For now, return sample script even with ID
         markdown = PromptService.SAMPLE_SCRIPT;
       } else {
@@ -63,8 +63,7 @@ export class PromptService {
       const transformedMarkdown = this.transformMarkdownContent(markdown);
       const html = this.showdownConverter.makeHtml(transformedMarkdown);
       return html;
-    } catch (error) {
-      console.error('Error in PromptService.fetch:', error);
+    } catch {
       throw new Error('Failed to process markdown content');
     }
   }
@@ -74,8 +73,7 @@ export class PromptService {
     try {
       const markdown = this.turndownService.turndown(html);
       return markdown;
-    } catch (error) {
-      console.error('Error in PromptService.update:', error);
+    } catch {
       throw new Error('Failed to convert HTML to markdown');
     }
   }

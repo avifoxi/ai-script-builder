@@ -1,14 +1,32 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import type { ReactNodeViewProps } from '@tiptap/react';
 import { NodeViewWrapper } from '@tiptap/react';
-import { useRef } from 'react';
-import { functionSpecs } from '@/data';
+import { useRef, useState, useEffect } from 'react';
 import { Trash2 } from 'lucide-react';
+import { FunctionService } from '@/lib/FunctionService';
+import type { FunctionSpec } from '@/data';
 
 export function FunctionBadge({ node, updateAttributes, deleteNode }: ReactNodeViewProps) {
   const id = node.attrs.id;
-  const currentFunction = functionSpecs.find(spec => spec.id === id);
+  const [currentFunction, setCurrentFunction] = useState<FunctionSpec | undefined>(undefined);
+  const [functionSpecs, setFunctionSpecs] = useState<FunctionSpec[]>([]);
   const badgeRef = useRef<HTMLSpanElement>(null);
+  
+  // Load function specs on component mount
+  useEffect(() => {
+    const loadFunctionSpecs = async () => {
+      try {
+        const specs = await FunctionService.fetchAvailable();
+        setFunctionSpecs(specs);
+        const current = specs.find(spec => spec.id === id);
+        setCurrentFunction(current);
+      } catch {
+        // Silently handle error - function specs will remain empty
+      }
+    };
+
+    loadFunctionSpecs();
+  }, [id]); // Dependency on 'id' to re-fetch if the badge's ID changes
   
   const handleFunctionSelect = (newId: string) => {
     // Update the node attributes when function changes
