@@ -20,6 +20,11 @@ export const FunctionNode = Node.create({
     return [
       {
         tag: 'span[data-function-id]',
+        getAttrs: (node) => {
+          const element = node as HTMLElement;
+          const functionId = element.getAttribute('data-function-id');
+          return { id: functionId };
+        },
       },
     ]
   },
@@ -36,9 +41,11 @@ export const FunctionNode = Node.create({
   onCreate() {
     // This will be called when the extension is created
     // We can use this to process initial content
+    // console.log('FunctionNode: onCreate');
     return () => {
       // The actual processing will be done in the Editor component
       // but this ensures the extension is ready
+      console.log('FunctionNode: onCreate');
     }
   },
   

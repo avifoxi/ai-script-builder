@@ -206,6 +206,12 @@ The project is **98% feature complete** and **production ready** for the core fu
 - **Native TipTap parsing** of `<span data-function-id="UUID">` structures
 - **No post-initialization manipulation** required
 
+### Markdown Serialization
+- **Turndown Service** for HTML-to-markdown conversion
+- **Custom rules** for function placeholder serialization
+- **Hash-style headings** for consistent markdown output
+- **Note**: Attempted TipTap static renderer (`@tiptap/static-renderer/pm/markdown`) but it returned HTML instead of markdown. Stuck with proven Turndown service for reliable markdown output.
+
 ### FunctionBadge Component
 - **Radix UI dropdowns** for function selection
 - **CSS-based tooltips** for function descriptions

@@ -29,9 +29,9 @@ export function Editor() {
   // Add custom rule for function placeholders
   turndownService.addRule('functionPlaceholder', {
     filter: (node) => {
-      return node.nodeType === 1 && 
-             node.tagName === 'SPAN' && 
-             (node as HTMLElement).hasAttribute('data-function-id');
+      const isSpan = node.nodeType === 1 && node.tagName === 'SPAN';
+      const hasFunctionId = (node as HTMLElement).hasAttribute('data-function-id');
+      return isSpan && hasFunctionId;
     },
     replacement: (_, node) => {
       const functionId = (node as HTMLElement).getAttribute('data-function-id');
@@ -54,7 +54,6 @@ export function Editor() {
   // Convert transformed markdown to HTML for initial content
   const transformedMarkdown = transformMarkdownContent(SAMPLE_SCRIPT);
   const initialHtml = showdownConverter.makeHtml(transformedMarkdown);
-  console.log('Initial HTML content:', initialHtml);
 
   const editor = useEditor({
     extensions: [
