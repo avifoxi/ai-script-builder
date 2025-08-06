@@ -3,8 +3,9 @@ import type { ReactNodeViewProps } from '@tiptap/react';
 import { NodeViewWrapper } from '@tiptap/react';
 import { useRef } from 'react';
 import { functionSpecs } from '@/data';
+import { Trash2 } from 'lucide-react';
 
-export function FunctionBadge({ node, updateAttributes }: ReactNodeViewProps) {
+export function FunctionBadge({ node, updateAttributes, deleteNode }: ReactNodeViewProps) {
   const id = node.attrs.id;
   const currentFunction = functionSpecs.find(spec => spec.id === id);
   const badgeRef = useRef<HTMLSpanElement>(null);
@@ -12,6 +13,11 @@ export function FunctionBadge({ node, updateAttributes }: ReactNodeViewProps) {
   const handleFunctionSelect = (newId: string) => {
     // Update the node attributes when function changes
     updateAttributes({ id: newId });
+  };
+
+  const handleDelete = () => {
+    // Delete the function badge node
+    deleteNode();
   };
 
   return (
@@ -53,6 +59,16 @@ export function FunctionBadge({ node, updateAttributes }: ReactNodeViewProps) {
                 </div>
               </DropdownMenu.Item>
             ))}
+            <DropdownMenu.Separator className="h-px bg-gray-200 my-1" />
+            <DropdownMenu.Item
+              className="px-2 py-1 text-sm rounded cursor-pointer hover:bg-red-50 focus:bg-red-50 focus:outline-none text-red-600"
+              onClick={handleDelete}
+            >
+              <div className="flex items-center gap-2">
+                <Trash2 className="h-4 w-4" />
+                <span>Delete Function</span>
+              </div>
+            </DropdownMenu.Item>
           </DropdownMenu.Content>
         </DropdownMenu.Portal>
       </DropdownMenu.Root>
