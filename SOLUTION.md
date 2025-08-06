@@ -98,6 +98,26 @@ npm run dev
 # Open http://localhost:5175
 ```
 
+## Development Workflow
+
+This project was developed using **Cursor IDE** with a custom ruleset that guided the development process:
+
+### Cursor Integration
+- **AI-assisted development** with iterative feedback loops
+- **Context-aware coding** with comprehensive project understanding
+- **Minimal change philosophy** - smallest possible changes to achieve goals
+- **Multi-file change protocol** - always ask permission before touching multiple files
+- **Testing and validation** - run tests after changes, fix linter errors
+
+### Development Ruleset
+- **Information gathering first** - review workspace, git history, and current state
+- **Iterative approach** - break tasks into manageable steps
+- **Clear directives** - provide specific instructions for changes
+- **Confirmation loops** - user confirms understanding before proceeding
+- **Session management** - remember context and build incrementally
+
+This workflow enabled rapid development while maintaining code quality and project structure.
+
 ## Current Status
 
 **✅ 100% Core Features Complete**
