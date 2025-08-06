@@ -164,10 +164,11 @@ export function MenuBar({ editor }: MenuBarProps) {
             variant="outline"
             size="sm"
             onClick={() => {
-              // Insert function placeholder as a mark
-              editor.commands.setMark('functionPlaceholder', { id: spec.id });
-              editor.commands.insertContent('Function Badge');
-              editor.commands.unsetMark('functionPlaceholder');
+              // Insert function placeholder as a node
+              editor.commands.insertContent({
+                type: 'functionPlaceholder',
+                attrs: { id: spec.id }
+              });
             }}
           >
             {spec.function_internal_id.replace('Functions.', '')}

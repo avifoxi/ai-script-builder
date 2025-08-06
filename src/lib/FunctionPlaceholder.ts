@@ -1,7 +1,12 @@
-import { Mark, InputRule, PasteRule } from '@tiptap/core'
+import { Node, InputRule, PasteRule } from '@tiptap/core'
+import { ReactNodeViewRenderer } from '@tiptap/react'
+import { FunctionBadge } from '@/components/FunctionBadge'
 
-export const FunctionPlaceholder = Mark.create({
+export const FunctionPlaceholder = Node.create({
   name: 'functionPlaceholder',
+  
+  group: 'inline',
+  inline: true,
   
   addAttributes() {
     return {
@@ -23,6 +28,10 @@ export const FunctionPlaceholder = Mark.create({
     return ['span', { 'data-function-id': HTMLAttributes.id }, 'Function Badge']
   },
   
+  addNodeView() {
+    return ReactNodeViewRenderer(FunctionBadge)
+  },
+  
   addInputRules() {
     return [
       new InputRule({
@@ -33,9 +42,10 @@ export const FunctionPlaceholder = Mark.create({
           
           chain()
             .deleteRange(range)
-            .setMark('functionPlaceholder', { id })
-            .insertContent('Function Badge')
-            .unsetMark('functionPlaceholder');
+            .insertContent({
+              type: 'functionPlaceholder',
+              attrs: { id }
+            });
         },
       }),
     ]
@@ -51,9 +61,10 @@ export const FunctionPlaceholder = Mark.create({
           
           chain()
             .deleteRange(range)
-            .setMark('functionPlaceholder', { id })
-            .insertContent('Function Badge')
-            .unsetMark('functionPlaceholder');
+            .insertContent({
+              type: 'functionPlaceholder',
+              attrs: { id }
+            });
         },
       }),
     ]

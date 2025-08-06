@@ -49,17 +49,18 @@ This is a visual markdown editor designed for non-technical users to create prom
 - [x] **Serialize back to markdown** preserving all formatting
 
 #### 2. Function Badge System
-- [ ] **add buttons to menu bar for custom functions** for this first step, the editor should add `<% function ${functionName}%>` string where the cursor is located
-  - [ ] end: "Functions.EndConversation",
-  - [ ] transfer: "Functions.TransferCall",
-  - [ ] knowledge: "Functions.Knowledge",
-  - [ ] calendar: "Functions.Calendar",
-- [ ] **Parse function placeholders** - `<% function UUID %>`
-- [ ] **Replace with interactive badges** that show function descriptions
-- [ ] **Hover tooltips** - Display function descriptions on hover
-- [ ] **Clickable dropdowns** - Allow function selection/replacement
+- [x] **add buttons to menu bar for custom functions** for this first step, the editor should add `<% function ${functionName}%>` string where the cursor is located
+  - [x] end: "Functions.EndConversation",
+  - [x] transfer: "Functions.TransferCall",
+  - [x] knowledge: "Functions.Knowledge",
+  - [x] calendar: "Functions.Calendar",
+- [x] **Parse function placeholders** - `<% function UUID %>` (working for typing and pasting)
+- [x] **Replace with interactive badges** that show function descriptions
+- [x] **Hover tooltips** - Display function descriptions on hover
+- [x] **Clickable dropdowns** - Allow function selection/replacement
 - [ ] **Deletion with confirmation** - Remove function badges safely
-- [ ] **Proper serialization** - Convert badges back to `<% function UUID %>` format
+- [x] **Proper serialization** - Convert badges back to `<% function UUID %>` format
+- [ ] **Initial content processing** - Convert existing function placeholders in sample content on page load
 
 #### 3. Editor Features
 - [ ] **Visual editing** - No markdown knowledge required
