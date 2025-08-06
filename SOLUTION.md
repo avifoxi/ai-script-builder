@@ -56,7 +56,7 @@ This is a visual markdown editor designed for non-technical users to create prom
   - [x] calendar: "Functions.Calendar",
 - [x] **Parse function placeholders** - `<% function UUID %>` (working for typing and pasting)
 - [x] **Replace with interactive badges** that show function descriptions
-- [x] **Hover tooltips** - Display function descriptions on hover
+- [x] **Hover tooltips** - Display function descriptions on hover (tooltip)
 - [x] **Clickable dropdowns** - Allow function selection/replacement
 - [ ] **Deletion with confirmation** - Remove function badges safely
 - [x] **Proper serialization** - Convert badges back to `<% function UUID %>` format

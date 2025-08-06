@@ -1,12 +1,13 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import * as Tooltip from '@radix-ui/react-tooltip';
 import type { ReactNodeViewProps } from '@tiptap/react';
 import { NodeViewWrapper } from '@tiptap/react';
+import { useRef } from 'react';
 import { functionSpecs } from '@/data';
 
 export function FunctionBadge({ node, updateAttributes }: ReactNodeViewProps) {
   const id = node.attrs.id;
   const currentFunction = functionSpecs.find(spec => spec.id === id);
+  const badgeRef = useRef<HTMLSpanElement>(null);
   
   const handleFunctionSelect = (newId: string) => {
     // Update the node attributes when function changes
@@ -15,52 +16,46 @@ export function FunctionBadge({ node, updateAttributes }: ReactNodeViewProps) {
 
   return (
     <NodeViewWrapper>
-      <Tooltip.Provider>
-        <Tooltip.Root>
-          <Tooltip.Trigger asChild>
-            <DropdownMenu.Root>
-              <DropdownMenu.Trigger asChild>
-                <span className="inline-flex items-center px-2 py-1 rounded-md bg-blue-100 text-blue-800 text-sm font-medium cursor-pointer hover:bg-blue-200 transition-colors">
-                  {currentFunction?.function_internal_id.replace('Functions.', '') || 'Function Badge'}
-                </span>
-              </DropdownMenu.Trigger>
-              <DropdownMenu.Portal>
-                <DropdownMenu.Content className="min-w-[200px] bg-white rounded-md shadow-lg border border-gray-200 p-1 z-50">
-                  <DropdownMenu.Label className="px-2 py-1 text-xs font-medium text-gray-500">
-                    Select Function
-                  </DropdownMenu.Label>
-                  <DropdownMenu.Separator className="h-px bg-gray-200 my-1" />
-                  {functionSpecs.map(spec => (
-                    <DropdownMenu.Item
-                      key={spec.id}
-                      className="px-2 py-1 text-sm rounded cursor-pointer hover:bg-gray-100 focus:bg-gray-100 focus:outline-none"
-                      onClick={() => handleFunctionSelect(spec.id)}
-                    >
-                      <div className="flex flex-col">
-                        <span className="font-medium">
-                          {spec.function_internal_id.replace('Functions.', '')}
-                        </span>
-                        <span className="text-xs text-gray-500">
-                          {spec.description}
-                        </span>
-                      </div>
-                    </DropdownMenu.Item>
-                  ))}
-                </DropdownMenu.Content>
-              </DropdownMenu.Portal>
-            </DropdownMenu.Root>
-          </Tooltip.Trigger>
-          <Tooltip.Portal>
-            <Tooltip.Content
-              className="px-2 py-1 text-sm bg-gray-900 text-white rounded shadow-lg z-50"
-              sideOffset={5}
-            >
+      <DropdownMenu.Root>
+        <DropdownMenu.Trigger asChild>
+          <span 
+            ref={badgeRef}
+            className="inline-flex items-center px-2 py-1 rounded-md bg-blue-100 text-blue-800 text-sm font-medium cursor-pointer hover:bg-blue-200 transition-colors relative group"
+            title={currentFunction?.description || 'Function Badge'}
+          >
+            {currentFunction?.function_internal_id.replace('Functions.', '') || 'Function Badge'}
+            {/* CSS-based tooltip: Radix UI tooltip conflicts with dropdown structure in TipTap editor */}
+            <span className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 text-xs text-white bg-gray-900 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">
               {currentFunction?.description || 'Function Badge'}
-              <Tooltip.Arrow className="fill-gray-900" />
-            </Tooltip.Content>
-          </Tooltip.Portal>
-        </Tooltip.Root>
-      </Tooltip.Provider>
+              <span className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-900"></span>
+            </span>
+          </span>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Portal>
+          <DropdownMenu.Content className="min-w-[200px] bg-white rounded-md shadow-lg border border-gray-200 p-1 z-50">
+            <DropdownMenu.Label className="px-2 py-1 text-xs font-medium text-gray-500">
+              Select Function
+            </DropdownMenu.Label>
+            <DropdownMenu.Separator className="h-px bg-gray-200 my-1" />
+            {functionSpecs.map(spec => (
+              <DropdownMenu.Item
+                key={spec.id}
+                className="px-2 py-1 text-sm rounded cursor-pointer hover:bg-gray-100 focus:bg-gray-100 focus:outline-none"
+                onClick={() => handleFunctionSelect(spec.id)}
+              >
+                <div className="flex flex-col">
+                  <span className="font-medium">
+                    {spec.function_internal_id.replace('Functions.', '')}
+                  </span>
+                  <span className="text-xs text-gray-500">
+                    {spec.description}
+                  </span>
+                </div>
+              </DropdownMenu.Item>
+            ))}
+          </DropdownMenu.Content>
+        </DropdownMenu.Portal>
+      </DropdownMenu.Root>
     </NodeViewWrapper>
   );
 } 
