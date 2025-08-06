@@ -164,9 +164,9 @@ export function MenuBar({ editor }: MenuBarProps) {
             variant="outline"
             size="sm"
             onClick={() => {
-              // Insert function placeholder as a node
+              // Insert function node
               editor.commands.insertContent({
-                type: 'functionPlaceholder',
+                type: 'functionNode',
                 attrs: { id: spec.id }
               });
             }}

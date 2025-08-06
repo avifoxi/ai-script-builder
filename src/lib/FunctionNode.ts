@@ -2,8 +2,8 @@ import { Node, InputRule, PasteRule } from '@tiptap/core'
 import { ReactNodeViewRenderer } from '@tiptap/react'
 import { FunctionBadge } from '@/components/FunctionBadge'
 
-export const FunctionPlaceholder = Node.create({
-  name: 'functionPlaceholder',
+export const FunctionNode = Node.create({
+  name: 'functionNode',
   
   group: 'inline',
   inline: true,
@@ -43,18 +43,18 @@ export const FunctionPlaceholder = Node.create({
   },
   
   addInputRules() {
-    console.log('FunctionPlaceholder: Setting up input rules');
+    console.log('FunctionNode: Setting up input rules');
     return [
       new InputRule({
         find: /<% function\s+(.+?)\s*%>/g,
         handler: ({ range, match, chain }) => {
           const id = match[1].trim();
-          console.log('Function placeholder detected (input):', id);
+          console.log('Function node detected (input):', id);
           
           chain()
             .deleteRange(range)
             .insertContent({
-              type: 'functionPlaceholder',
+              type: 'functionNode',
               attrs: { id }
             });
         },
@@ -63,18 +63,18 @@ export const FunctionPlaceholder = Node.create({
   },
   
   addPasteRules() {
-    console.log('FunctionPlaceholder: Setting up paste rules');
+    console.log('FunctionNode: Setting up paste rules');
     return [
       new PasteRule({
         find: /<% function\s+(.+?)\s*%>/g,
         handler: ({ range, match, chain }) => {
           const id = match[1].trim();
-          console.log('Function placeholder detected (paste):', id);
+          console.log('Function node detected (paste):', id);
           
           chain()
             .deleteRange(range)
             .insertContent({
-              type: 'functionPlaceholder',
+              type: 'functionNode',
               attrs: { id }
             });
         },

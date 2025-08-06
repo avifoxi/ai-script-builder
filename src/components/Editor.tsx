@@ -7,7 +7,7 @@ import { useState } from "react";
 import TurndownService from "turndown";
 import showdown from "showdown";
 import { MenuBar } from "./MenuBar";
-import { FunctionPlaceholder } from "@/lib/FunctionPlaceholder";
+import { FunctionNode } from "@/lib/FunctionNode";
 
 const SAMPLE_SCRIPT = `# Simple Color Preference Script
 
@@ -63,7 +63,7 @@ export function Editor() {
       Placeholder.configure({
         placeholder: "Start writing your script...",
       }),
-      FunctionPlaceholder,
+      FunctionNode,
     ],
     content: initialHtml,
     onUpdate: ({ editor }) => {
